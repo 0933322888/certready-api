@@ -18,7 +18,7 @@ async function run() {
       },
       { upsert: true, new: true, setDefaultsOnInsert: true, runValidators: true }
     );
-    console.log('Created or updated BLACKFRIDAY promo (50% off through Cyber Monday).');
+    console.log('Created or updated BLACKFRIDAY promo (inactive).');
   } catch (error) {
     console.error('Failed to upsert BLACKFRIDAY promo:', error);
     process.exitCode = 1;

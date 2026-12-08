@@ -29,11 +29,10 @@ describe('homepage hero', () => {
 });
 
 describe('PromoBanner', () => {
-  it('shows the configured promo code and links to the trades page', () => {
+  it('does not show the disabled Black Friday promotion', () => {
     renderWithProviders(<PromoBanner />);
 
-    expect(screen.getByText('BLACKFRIDAY')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Explore Courses' })).toHaveAttribute('href', '/trades');
+    expect(screen.queryByText('BLACKFRIDAY')).not.toBeInTheDocument();
   });
 });
 

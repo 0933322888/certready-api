@@ -32,7 +32,7 @@ export default function CoursePreview() {
             const hasPurchased = hasPurchasedBySlug(course.slug);
             const tradeSlug = getGuideSlugFromCourseSlug(course.slug);
             const pricing = pricingBySlug[course.slug];
-            const fullPrice = pricing?.fullPrice ?? course.price;
+            const currentPrice = pricing?.currentPrice ?? course.price;
             const currency = pricing?.currency ?? course.currency ?? 'CAD';
             return (
               <Card key={course.slug} hover className="flex flex-col">
@@ -40,15 +40,9 @@ export default function CoursePreview() {
                   <div className="flex items-center justify-between mb-4">
                     <Badge variant="accent">{course.tradeCode}</Badge>
                     <div className="text-right">
-                      <span className="text-xl text-muted line-through mr-2">
-                        {formatPrice(fullPrice, currency)}
-                      </span>
                       <span className="text-2xl font-bold text-accent">
-                       {formatPrice(2499, currency)} 
+                        {formatPrice(currentPrice, currency)}
                       </span>
-                      <div className="text-lg  text-accent">
-                        50% Black Friday OFF
-                      </div>
                     </div>
                   </div>
                   <h3 className="text-2xl font-display font-bold text-text-primary mb-2">
@@ -85,22 +79,22 @@ export default function CoursePreview() {
                   )}
                 </div>
               </Card>
-            );
-          })}
+        )
+        })}
 
-          {/* Coming Soon Placeholder */}
-          <Card className="flex flex-col opacity-60">
-            <div className="flex-1">
-              <Badge variant="warm" className="mb-4">{t('home.comingSoon')}</Badge>
-              <h3 className="text-2xl font-display font-bold text-text-primary mb-2">
-                {t('coursesPage.comingSoonTitle')}
-              </h3>
-              <p className="text-text-muted mb-4">{t('coursesPage.comingSoonDesc')}</p>
-            </div>
-            <Button disabled className="w-full">{t('home.comingSoon')}</Button>
-          </Card>
-        </div>
+        {/* Coming Soon Placeholder */}
+        <Card className="flex flex-col opacity-60">
+          <div className="flex-1">
+            <Badge variant="warm" className="mb-4">{t('home.comingSoon')}</Badge>
+            <h3 className="text-2xl font-display font-bold text-text-primary mb-2">
+              {t('coursesPage.comingSoonTitle')}
+            </h3>
+            <p className="text-text-muted mb-4">{t('coursesPage.comingSoonDesc')}</p>
+          </div>
+          <Button disabled className="w-full">{t('home.comingSoon')}</Button>
+        </Card>
       </div>
-    </section>
+    </div>
+    </section >
   );
 }

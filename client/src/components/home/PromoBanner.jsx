@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import Button from '../ui/Button';
 import { paths } from '../../utils/routes';
 import { trackEvent } from '../../utils/analytics';
+import { isBlackFridayPromoActive } from '../../config/blackFridayPromo';
 
 /**
  * Compact promotional strip shown directly below the hero.
@@ -11,6 +12,8 @@ import { trackEvent } from '../../utils/analytics';
  */
 export default function PromoBanner() {
   const { t } = useTranslation();
+
+  if (!isBlackFridayPromoActive()) return null;
 
   return (
     <section className="bg-surface border-b border-border" aria-labelledby="promo-heading">
